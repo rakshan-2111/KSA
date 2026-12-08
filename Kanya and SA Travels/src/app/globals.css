@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fbf9f5;
+  --surface: #f3efe6;
+  --surface-elevated: #ffffff;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --navy: #0b1e33;
+  --navy-light: #153151;
+  --teal: #0d6e6e;
+  --teal-bright: #14919b;
+  --sunrise: #ea580c;
+  --gold: #d97706;
+  --gold-soft: #fef3c7;
+  --border: #e5dfd3;
+  --header-height: 76px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-navy: var(--navy);
+  --color-teal: var(--teal);
+  --color-sunrise: var(--sunrise);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-tamil), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), var(--font-noto-tamil), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 1.5rem);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible skip link & screen-reader utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* High-contrast accessible focus ring */
+:where(a:any-link, button, input, select, textarea, summary):focus-visible {
+  outline: 2.5px solid #ea580c;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Native <dialog> top-layer scroll prevention (modern-web-guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(11, 30, 51, 0.78);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Infinite horizontal marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle glass card utility */
+.glass-surface {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: rgba(11, 30, 51, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
