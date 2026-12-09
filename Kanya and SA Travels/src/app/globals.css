@@ -25,8 +25,8 @@
   --color-teal: var(--teal);
   --color-sunrise: var(--sunrise);
   --color-gold: var(--gold);
-  --font-sans: var(--font-plus-jakarta), var(--font-noto-tamil), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-playfair), var(--font-noto-tamil), Georgia, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Tamil", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", "Noto Sans Tamil", Georgia, serif;
 }
 
 html {

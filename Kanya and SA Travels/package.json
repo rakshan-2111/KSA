@@ -9,6 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/noto-sans-tamil": "^5.3.1",
     "framer-motion": "^15.0.2",
     "lucide-react": "^1.89.0",
     "next": "16.5.1",

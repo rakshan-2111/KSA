@@ -23,19 +23,16 @@ export function TripPlannerModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [destination, setDestination] = useState(
-    defaultDestination || TOUR_PACKAGES[0].title
+  const [selectedDestination, setSelectedDestination] = useState<string | null>(
+    null
   );
   const [date, setDate] = useState("");
   const [travellers, setTravellers] = useState("4 Guests");
   const [vehicle, setVehicle] = useState(FLEET_VEHICLES[1].name);
   const [notes, setNotes] = useState("");
 
-  useEffect(() => {
-    if (defaultDestination) {
-      setDestination(defaultDestination);
-    }
-  }, [defaultDestination]);
+  const destination =
+    selectedDestination ?? (defaultDestination || TOUR_PACKAGES[0].title);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -186,7 +183,7 @@ export function TripPlannerModal({
           <select
             id="planner-destination"
             value={destination}
-            onChange={(e) => setDestination(e.target.value)}
+            onChange={(e) => setSelectedDestination(e.target.value)}
             className="w-full rounded-xl border border-[#E5DFD3] bg-white px-3.5 py-2.5 text-sm text-[#0F172A]"
           >
             {TOUR_PACKAGES.map((p) => (

@@ -39,7 +39,6 @@ export function AnimatedCounter({ target, suffix = "" }: CounterProps) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
-      setDisplayValue(target);
       return;
     }
 
@@ -57,7 +56,6 @@ export function AnimatedCounter({ target, suffix = "" }: CounterProps) {
       }
     };
 
-    setDisplayValue(0);
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [isInView, target]);

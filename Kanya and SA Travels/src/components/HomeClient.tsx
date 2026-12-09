@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Clock,
   Compass,
+  Flame,
   Headset,
   MapPin,
   MessageCircle,
@@ -137,9 +138,21 @@ export function HomeClient() {
         <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300 backdrop-blur-md">
-                <Sunrise className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-                <span>{t.hero.eyebrow}</span>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <div className="inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-amber-300 backdrop-blur-md">
+                  <Sunrise className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
+                  <span>{t.hero.eyebrow}</span>
+                </div>
+                <Link
+                  href="/packages/triveni-pilgrimage-rameswaram-madurai"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#EA580C]/50 bg-[#EA580C]/20 px-3.5 py-1.5 text-xs font-medium text-amber-100 backdrop-blur-md transition hover:bg-[#EA580C]/35"
+                >
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#EA580C] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    <Flame className="h-3 w-3" aria-hidden="true" />
+                    {t.hero.trendingLabel}
+                  </span>
+                  <span className="truncate max-w-[260px] sm:max-w-none">{t.hero.trendingTrip}</span>
+                </Link>
               </div>
 
               <h1 className="mt-5 font-serif text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[4rem]">

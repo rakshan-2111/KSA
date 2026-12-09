@@ -1,36 +1,15 @@
 import type { Metadata } from "next";
-import {
-  Noto_Sans_Tamil,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
-} from "next/font/google";
+import "@fontsource-variable/playfair-display";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource/noto-sans-tamil/400.css";
+import "@fontsource/noto-sans-tamil/600.css";
+import "@fontsource/noto-sans-tamil/700.css";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingActions } from "@/components/FloatingActions";
 import { SITE_CONFIG } from "@/data/site-config";
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  display: "swap",
-});
-
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const notoTamil = Noto_Sans_Tamil({
-  variable: "--font-noto-tamil",
-  subsets: ["tamil"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
@@ -120,10 +99,7 @@ export default function RootLayout({
   };
 
   return (
-    <html
-      lang="en"
-      className={`${playfair.variable} ${plusJakarta.variable} ${notoTamil.variable} h-full`}
-    >
+    <html lang="en" className="h-full">
       <body className="flex min-h-full flex-col bg-[#FBF9F5] text-[#0F172A]">
         <script
           type="application/ld+json"
