@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/data/site-config";
 import { TOUR_PACKAGES } from "@/data/packages";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.domain;
   const now = new Date();

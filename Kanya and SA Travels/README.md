@@ -28,13 +28,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```bash
 npm run lint
 npm run build
-npm run start
+npx serve out
 ```
 
 ## Deploying to Vercel
 
 1. Push this repository to GitHub, GitLab, or Bitbucket.
 2. Go to [vercel.com/new](https://vercel.com/new) and import the repository.
-3. Keep the default **Next.js** framework preset (`npm run build`).
-4. Click **Deploy** — all static routes, dynamic `/packages/[slug]` pages, `/sitemap.xml`, and `next/image` optimization work out of the box on Vercel.
+3. The included `vercel.json` configures static export (`output: "export"`, `outputDirectory: "out"`, `cleanUrls: true`) so it deploys directly to Vercel's Edge CDN with zero Serverless Functions.
+4. Click **Deploy**.
 5. To swap contact info or seasonal offers later, edit `src/data/site-config.ts`.
